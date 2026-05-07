@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大手私鉄17社＋大阪メトロ 距離別運賃比較</title>
+<meta name="description" content="大手私鉄16社＋東京メトロ＋大阪メトロの合計18社について、4km・10km・20km・30km・60kmの普通運賃を一覧表・ランキング・考察で徹底比較。2026年5月時点。">
+<meta property="og:title" content="大手私鉄17社＋大阪メトロ 距離別運賃比較">
+<meta property="og:description" content="同じ20km乗っても最安と最高で200円以上違う。大手私鉄18社の距離別運賃を全部並べてみた。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="大手私鉄17社＋大阪メトロ 距離別運賃比較">
+<meta name="twitter:description" content="同じ20km乗っても最安と最高で200円以上違う。大手私鉄18社の距離別運賃を全部並べてみた。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚃</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=DotGothic16&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0c;
+  --paper:#f3ede0;
+  --paper-2:#ebe2cf;
+  --crimson:#a8231d;
+  --rust:#c44a32;
+  --mustard:#d4a017;
+  --teal:#1f6b5e;
+  --navy:#1a2944;
+  --line:rgba(12,12,12,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);font-family:'Shippori Mincho',serif;-webkit-font-smoothing:antialiased;}
+body{
+  background-image:
+    radial-gradient(rgba(12,12,12,.05) 1px, transparent 1px),
+    radial-gradient(rgba(12,12,12,.03) 1px, transparent 1px);
+  background-size: 18px 18px, 36px 36px;
+  background-position: 0 0, 9px 9px;
+}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 80px;}
+
+/* ===== HEADER (kippu / ticket style) ===== */
+.kippu{
+  position:relative;
+  margin-top:24px;
+  padding:28px 22px 22px;
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:2px;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow:hidden;
+}
+.kippu::before{
+  content:"";
+  position:absolute;inset:6px;
+  border:1px dashed var(--ink);
+  pointer-events:none;
+}
+.kippu-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.kippu-top .stamp{
+  border:1.5px solid var(--crimson);
+  color:var(--crimson);
+  padding:3px 8px;
+  border-radius:2px;
+  font-weight:700;
+  transform:rotate(-2deg);
+}
+.title-jp{
+  font-family:'Shippori Mincho',serif;
+  font-weight:800;
+  font-size:clamp(28px,7vw,42px);
+  line-height:1.1;
+  letter-spacing:.02em;
+}
+.title-jp .accent{color:var(--crimson);}
+.title-sub{
+  margin-top:10px;
+  font-family:'DotGothic16',monospace;
+  font-size:13px;
+  letter-spacing:.12em;
+  color:var(--ink);
+  opacity:.75;
+}
+.title-en{
+  margin-top:18px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:.3em;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:8px 0;
+  text-transform:uppercase;
+  display:flex;justify-content:space-between;
+}
+
+/* ===== INTRO ===== */
+.intro{
+  margin:32px 0 14px;
+  padding:18px 16px;
+  background:transparent;
+  border-left:5px solid var(--crimson);
+  font-size:15px;line-height:1.85;
+}
+.intro p+p{margin-top:10px;}
+.lead-num{
+  display:inline-block;
+  background:var(--ink);color:var(--paper);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;padding:2px 6px;margin-right:6px;
+  letter-spacing:.1em;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-h{
+  margin:48px 0 20px;
+  display:flex;align-items:baseline;gap:14px;
+  border-bottom:3px double var(--ink);
+  padding-bottom:8px;
+}
+.section-h .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:32px;font-weight:700;
+  color:var(--crimson);line-height:1;
+}
+.section-h .ja{
+  font-size:22px;font-weight:800;
+}
+.section-h .en{
+  margin-left:auto;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.25em;
+  opacity:.55;text-transform:uppercase;
+}
+
+/* ===== AREA TAGS ===== */
+.area-tag{
+  display:inline-block;
+  font-family:'DotGothic16',monospace;
+  font-size:11px;
+  padding:2px 7px;
+  margin-right:6px;
+  border:1px solid var(--ink);
+  letter-spacing:.08em;
+}
+.area-tag.kanto{background:var(--navy);color:var(--paper);border-color:var(--navy);}
+.area-tag.chubu{background:var(--mustard);color:var(--ink);border-color:var(--ink);}
+.area-tag.kansai{background:var(--crimson);color:var(--paper);border-color:var(--crimson);}
+.area-tag.kyushu{background:var(--teal);color:var(--paper);border-color:var(--teal);}
+
+/* ===== FARE TABLE ===== */
+.table-wrap{
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  padding:14px 10px 16px;
+  margin-bottom:8px;
+  position:relative;
+  overflow-x:auto;
+}
+.table-cap{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;padding:0 4px;
+  font-family:'DotGothic16',monospace;
+  font-size:12px;letter-spacing:.1em;
+}
+.table-cap .unit{opacity:.6;}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+}
+th,td{
+  padding:7px 4px;
+  text-align:right;
+  border-bottom:1px dotted var(--line);
+  white-space:nowrap;
+}
+th{
+  font-weight:700;
+  background:var(--ink);color:var(--paper);
+  font-size:11px;
+  letter-spacing:.05em;
+  text-align:right;
+  padding:8px 4px;
+}
+th:first-child,td:first-child{
+  text-align:left;
+  font-family:'Shippori Mincho',serif;
+  font-size:14px;
+  font-weight:700;
+}
+tbody tr:hover{background:rgba(168,35,29,.06);}
+td.cheap{
+  background:#e8f0e2;
+  font-weight:700;
+  color:var(--teal);
+}
+td.exp{
+  background:#f5dcd6;
+  font-weight:700;
+  color:var(--crimson);
+}
+td.dash{color:var(--ink);opacity:.3;}
+.row-num{
+  color:var(--crimson);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  margin-right:6px;
+}
+
+/* ===== RANK CARDS ===== */
+.rank-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin:18px 0;
+}
+.rank-card{
+  display:grid;
+  grid-template-columns:48px 1fr auto;
+  gap:14px;
+  align-items:center;
+  background:var(--paper-2);
+  border:1.5px solid var(--ink);
+  padding:12px 14px;
+  position:relative;
+}
+.rank-card .rk{
+  font-family:'JetBrains Mono',monospace;
+  font-size:28px;font-weight:700;
+  color:var(--crimson);
+  text-align:center;
+  line-height:1;
+}
+.rank-card .rk small{
+  display:block;font-size:9px;opacity:.6;margin-top:2px;letter-spacing:.1em;
+}
+.rank-card .name{
+  font-size:16px;font-weight:700;
+}
+.rank-card .name small{
+  display:block;
+  font-family:'DotGothic16',monospace;
+  font-size:10px;opacity:.6;margin-top:2px;letter-spacing:.05em;
+}
+.rank-card .price{
+  font-family:'JetBrains Mono',monospace;
+  font-size:20px;font-weight:700;
+}
+.rank-card .price small{font-size:11px;opacity:.6;}
+.rank-card.gold{background:#f5e9c2;border-color:var(--mustard);border-width:2.5px;}
+.rank-card.gold .rk{color:var(--mustard);}
+.rank-card.silver{background:#e6e3dc;}
+.rank-card.bronze{background:#e8d6c4;}
+
+/* ===== INSIGHT BOX ===== */
+.insight{
+  margin:20px 0 0;
+  padding:16px 18px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:14px;line-height:1.85;
+  position:relative;
+}
+.insight::before{
+  content:"考察";
+  position:absolute;
+  top:-12px;left:14px;
+  background:var(--crimson);
+  color:var(--paper);
+  font-size:10px;letter-spacing:.2em;
+  padding:3px 10px;
+  font-family:'DotGothic16',monospace;
+}
+.insight strong{color:var(--mustard);}
+
+/* ===== BAR CHART ===== */
+.barchart{
+  margin:18px 0;
+  background:var(--paper-2);
+  border:1.5px solid var(--ink);
+  padding:18px 14px 14px;
+}
+.barchart-h{
+  font-family:'DotGothic16',monospace;
+  font-size:12px;letter-spacing:.1em;
+  margin-bottom:12px;
+  display:flex;justify-content:space-between;
+}
+.bar-row{
+  display:grid;
+  grid-template-columns:96px 1fr 56px;
+  gap:8px;
+  align-items:center;
+  margin-bottom:5px;
+  font-size:12px;
+}
+.bar-row .lbl{
+  font-family:'Shippori Mincho',serif;
+  font-weight:700;
+  font-size:12.5px;
+}
+.bar-row .bar-track{
+  height:18px;
+  background:rgba(12,12,12,.06);
+  border:1px solid rgba(12,12,12,.15);
+  position:relative;
+}
+.bar-row .bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--rust),var(--crimson));
+  position:relative;
+}
+.bar-row .bar-fill.lo{background:linear-gradient(90deg,#5a8b6a,var(--teal));}
+.bar-row .bar-fill.mid{background:linear-gradient(90deg,#d4a017,#c08015);}
+.bar-row .val{
+  text-align:right;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:12px;
+}
+
+/* ===== CALLOUT QUOTE ===== */
+.callout{
+  margin:22px 0;
+  padding:24px 22px;
+  border:2px solid var(--ink);
+  background:var(--paper);
+  position:relative;
+  text-align:center;
+}
+.callout .q{
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(18px,4.5vw,24px);
+  font-weight:800;
+  line-height:1.5;
+  letter-spacing:.02em;
+}
+.callout .q .hl{
+  background:linear-gradient(transparent 60%, var(--mustard) 60%);
+  padding:0 4px;
+}
+.callout .meta{
+  margin-top:10px;
+  font-family:'DotGothic16',monospace;
+  font-size:11px;
+  opacity:.6;
+  letter-spacing:.15em;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  margin-top:60px;
+  padding:24px 18px;
+  background:var(--ink);
+  color:var(--paper);
+  text-align:center;
+}
+.footer .stamp-mark{
+  display:inline-block;
+  border:2px solid var(--paper);
+  padding:8px 14px;
+  font-family:'DotGothic16',monospace;
+  font-size:11px;
+  letter-spacing:.2em;
+  margin-bottom:14px;
+}
+.footer .src{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:.1em;
+  opacity:.7;
+  line-height:1.8;
+}
+
+/* ===== DIVIDER ===== */
+.divider{
+  display:flex;align-items:center;gap:12px;
+  margin:50px 0 30px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.3em;
+  opacity:.5;
+}
+.divider::before,.divider::after{
+  content:"";flex:1;height:1px;background:var(--ink);
+}
+
+/* ===== NOTES ===== */
+.notes{
+  margin:14px 0 0;
+  font-family:'DotGothic16',monospace;
+  font-size:11px;line-height:1.7;
+  opacity:.7;
+  padding-left:14px;
+  border-left:2px solid var(--line);
+}
+
+@media (max-width:520px){
+  table{font-size:11.5px;}
+  th,td{padding:6px 3px;}
+  .bar-row{grid-template-columns:78px 1fr 50px;}
+  .bar-row .lbl{font-size:11px;}
+  .rank-card{grid-template-columns:40px 1fr auto;gap:10px;padding:10px 12px;}
+  .rank-card .name{font-size:14px;}
+  .rank-card .price{font-size:17px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ HEADER (KIPPU) ============ -->
+<header class="kippu">
+  <div class="kippu-top">
+    <span>● 切符 / TICKET No.0517</span>
+    <span class="stamp">2026.05 現行運賃</span>
+  </div>
+  <h1 class="title-jp">大手私鉄17社<br>＋大阪<span class="accent">メトロ</span><br>距離別運賃比較</h1>
+  <p class="title-sub">――― 4km / 10km / 20km / 30km / 60km ―――</p>
+  <div class="title-en">
+    <span>FARE COMPARISON</span>
+    <span>JAPAN PRIVATE RAIL</span>
+  </div>
+</header>
+
+<!-- ============ INTRO ============ -->
+<div class="intro">
+  <p><span class="lead-num">01</span>ICカードで「ピッ」と払うのが当たり前になった今、自分が乗っている路線の運賃が高いのか安いのか、考える機会はめっきり減った。</p>
+  <p><span class="lead-num">02</span>でも、各社の料金体系には驚くほど差がある。同じ20km乗っても、最安と最高で <strong>200円以上</strong> 違うことも珍しくない。</p>
+  <p><span class="lead-num">03</span>このnoteでは、日本民営鉄道協会が定める <strong>大手私鉄16社</strong> ＋ <strong>東京メトロ</strong>（大手私鉄）＋ <strong>大阪メトロ</strong> の合計18社について、距離別の普通運賃を一覧で並べてみる。</p>
+</div>
+
+<!-- ============ SECTION 01: ALL TABLE ============ -->
+<div class="section-h">
+  <span class="num">01</span>
+  <span class="ja">全社 一覧表</span>
+  <span class="en">FULL TABLE</span>
+</div>
+
+<div class="table-wrap">
+  <div class="table-cap">
+    <span>■ 大人普通運賃（IC不問）</span>
+    <span class="unit">単位:円</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>事業者</th>
+        <th>初乗</th>
+        <th>4km</th>
+        <th>10km</th>
+        <th>20km</th>
+        <th>30km</th>
+        <th>60km</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="area-tag kanto">関</span>東武</td><td>160</td><td>160</td><td>210</td><td>330</td><td>430</td><td>750</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>西武</td><td>170</td><td>170</td><td>250</td><td>330</td><td>450</td><td>690</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>京成</td><td>140</td><td>160</td><td>190</td><td>330</td><td>440</td><td>790</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>京王</td><td>140</td><td class="cheap">140</td><td>210</td><td>320</td><td class="cheap">360</td><td class="dash">―</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>京急</td><td>150</td><td>180</td><td>230</td><td>320</td><td>410</td><td>710</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>小田急</td><td>140</td><td>170</td><td>230</td><td>300</td><td>390</td><td>650</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>東急</td><td class="cheap">140</td><td>180</td><td>230</td><td class="cheap">290</td><td>350</td><td class="dash">―</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>東京メトロ</td><td>180</td><td>180</td><td>210</td><td>300</td><td>330</td><td class="dash">―</td></tr>
+      <tr><td><span class="area-tag kanto">関</span>相鉄</td><td>160</td><td>190</td><td>210</td><td>300</td><td class="dash">―</td><td class="dash">―</td></tr>
+      <tr><td><span class="area-tag chubu">中</span>名鉄</td><td>180</td><td class="exp">210</td><td class="exp">330</td><td class="exp">460</td><td class="exp">630</td><td class="exp">1120</td></tr>
+      <tr><td><span class="area-tag kansai">関西</span>近鉄</td><td>180</td><td class="exp">240</td><td>300</td><td class="exp">490</td><td>590</td><td>1070</td></tr>
+      <tr><td><span class="area-tag kansai">関西</span>南海</td><td>180</td><td class="exp">240</td><td>290</td><td class="exp">490</td><td class="exp">610</td><td>930</td></tr>
+      <tr><td><span class="area-tag kansai">関西</span>京阪</td><td>180</td><td class="exp">240</td><td>320</td><td>400</td><td>440</td><td class="dash">―</td></tr>
+      <tr><td><span class="area-tag kansai">関西</span>阪急</td><td>170</td><td>170</td><td>240</td><td class="cheap">290</td><td class="cheap">330</td><td class="cheap">540</td></tr>
+      <tr><td><span class="area-tag kansai">関西</span>阪神</td><td>160</td><td>160</td><td>250</td><td>300</td><td class="cheap">320</td><td class="dash">―</td></tr>
+      <tr><td><span class="area-tag kansai">関西</span>大阪メトロ</td><td>190</td><td>240</td><td>290</td><td>390</td><td>390</td><td class="dash">―</td></tr>
+      <tr><td><span class="area-tag kyushu">九</span>西鉄</td><td>180</td><td class="exp">240</td><td class="exp">360</td><td class="exp">480</td><td class="exp">600</td><td class="exp">990</td></tr>
+    </tbody>
+  </table>
+  <p class="notes">※ 大人普通運賃（切符購入時）。加算運賃区間・特定区間運賃は除外。京成は本線、南海は本線（泉北線除く）の数値。「―」はその距離区間が存在しない／路線が短いため算出不可。<br>※ 出典: 鉄道情報館「全国版 鉄道会社の運賃比較表」(2026年4月14日時点) ほか各社運賃表。</p>
+</div>
+
+<!-- ============ SECTION 02: BY DISTANCE ============ -->
+<div class="section-h">
+  <span class="num">02</span>
+  <span class="ja">距離別ランキング</span>
+  <span class="en">BY DISTANCE</span>
+</div>
+
+<!-- 4km -->
+<div class="barchart">
+  <div class="barchart-h">
+    <span>■ 4km の安い順 TOP5 / WORST3</span>
+    <span>UNIT: ¥</span>
+  </div>
+  <div class="bar-row"><span class="lbl">京王</span><div class="bar-track"><div class="bar-fill lo" style="width:58%"></div></div><span class="val">140</span></div>
+  <div class="bar-row"><span class="lbl">東武</span><div class="bar-track"><div class="bar-fill lo" style="width:67%"></div></div><span class="val">160</span></div>
+  <div class="bar-row"><span class="lbl">阪神</span><div class="bar-track"><div class="bar-fill lo" style="width:67%"></div></div><span class="val">160</span></div>
+  <div class="bar-row"><span class="lbl">京成</span><div class="bar-track"><div class="bar-fill lo" style="width:67%"></div></div><span class="val">160</span></div>
+  <div class="bar-row"><span class="lbl">阪急/西武</span><div class="bar-track"><div class="bar-fill lo" style="width:71%"></div></div><span class="val">170</span></div>
+  <div class="bar-row" style="margin-top:14px;"><span class="lbl">名鉄</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span class="val">210</span></div>
+  <div class="bar-row"><span class="lbl">近鉄/南海</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">240</span></div>
+  <div class="bar-row"><span class="lbl">大阪メトロ</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">240</span></div>
+</div>
+
+<div class="insight">
+  4km帯は <strong>京王の140円</strong> がぶっちぎりの最安。京王は初乗り運賃を上げず、4km時点でも値段が変わらない料金体系を貫いている。一方、関西の <strong>近鉄・南海</strong> や <strong>大阪メトロ</strong> は4kmで早くも240円に達し、関東との差が開く。
+</div>
+
+<!-- 10km -->
+<div class="barchart" style="margin-top:30px;">
+  <div class="barchart-h">
+    <span>■ 10km の安い順 TOP5 / WORST3</span>
+    <span>UNIT: ¥</span>
+  </div>
+  <div class="bar-row"><span class="lbl">京成</span><div class="bar-track"><div class="bar-fill lo" style="width:53%"></div></div><span class="val">190</span></div>
+  <div class="bar-row"><span class="lbl">東武/京王/東京メトロ</span><div class="bar-track"><div class="bar-fill lo" style="width:58%"></div></div><span class="val">210</span></div>
+  <div class="bar-row"><span class="lbl">相鉄</span><div class="bar-track"><div class="bar-fill lo" style="width:58%"></div></div><span class="val">210</span></div>
+  <div class="bar-row"><span class="lbl">小田急/東急/京急</span><div class="bar-track"><div class="bar-fill lo" style="width:64%"></div></div><span class="val">230</span></div>
+  <div class="bar-row"><span class="lbl">阪急</span><div class="bar-track"><div class="bar-fill mid" style="width:67%"></div></div><span class="val">240</span></div>
+  <div class="bar-row" style="margin-top:14px;"><span class="lbl">京阪</span><div class="bar-track"><div class="bar-fill" style="width:89%"></div></div><span class="val">320</span></div>
+  <div class="bar-row"><span class="lbl">名鉄</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="val">330</span></div>
+  <div class="bar-row"><span class="lbl">西鉄</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">360</span></div>
+</div>
+
+<div class="insight">
+  10kmでは <strong>京成の190円</strong> が首位。短〜中距離で関東勢が並ぶなか、<strong>名鉄330円・西鉄360円</strong> という地方都市圏私鉄の高さが目立つ。乗客密度が低く、加算運賃や擬制キロ（実距離より長く換算）を多用する事業者は、10km帯から差が出やすい。
+</div>
+
+<!-- 20km -->
+<div class="barchart" style="margin-top:30px;">
+  <div class="barchart-h">
+    <span>■ 20km の安い順 TOP5 / WORST3</span>
+    <span>UNIT: ¥</span>
+  </div>
+  <div class="bar-row"><span class="lbl">東急</span><div class="bar-track"><div class="bar-fill lo" style="width:59%"></div></div><span class="val">290</span></div>
+  <div class="bar-row"><span class="lbl">阪急</span><div class="bar-track"><div class="bar-fill lo" style="width:59%"></div></div><span class="val">290</span></div>
+  <div class="bar-row"><span class="lbl">小田急/東京メトロ/相鉄/阪神</span><div class="bar-track"><div class="bar-fill lo" style="width:61%"></div></div><span class="val">300</span></div>
+  <div class="bar-row"><span class="lbl">京急/京王</span><div class="bar-track"><div class="bar-fill lo" style="width:65%"></div></div><span class="val">320</span></div>
+  <div class="bar-row"><span class="lbl">東武/西武/京成</span><div class="bar-track"><div class="bar-fill mid" style="width:67%"></div></div><span class="val">330</span></div>
+  <div class="bar-row" style="margin-top:14px;"><span class="lbl">名鉄</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span class="val">460</span></div>
+  <div class="bar-row"><span class="lbl">西鉄</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span class="val">480</span></div>
+  <div class="bar-row"><span class="lbl">近鉄/南海</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">490</span></div>
+</div>
+
+<div class="insight">
+  20kmでは <strong>東急と阪急が290円</strong> で同点首位。両社とも沿線価値の高い住宅地を抱え、ブランド力で運賃を据え置けている象徴的存在。最高の <strong>近鉄・南海490円</strong> とは <strong>200円差</strong>、約1.7倍の開きになる。
+</div>
+
+<!-- 30km -->
+<div class="barchart" style="margin-top:30px;">
+  <div class="barchart-h">
+    <span>■ 30km の安い順 TOP5 / WORST3</span>
+    <span>UNIT: ¥</span>
+  </div>
+  <div class="bar-row"><span class="lbl">阪神</span><div class="bar-track"><div class="bar-fill lo" style="width:51%"></div></div><span class="val">320</span></div>
+  <div class="bar-row"><span class="lbl">阪急/東京メトロ</span><div class="bar-track"><div class="bar-fill lo" style="width:52%"></div></div><span class="val">330</span></div>
+  <div class="bar-row"><span class="lbl">東急</span><div class="bar-track"><div class="bar-fill lo" style="width:56%"></div></div><span class="val">350</span></div>
+  <div class="bar-row"><span class="lbl">京王</span><div class="bar-track"><div class="bar-fill lo" style="width:57%"></div></div><span class="val">360</span></div>
+  <div class="bar-row"><span class="lbl">小田急</span><div class="bar-track"><div class="bar-fill lo" style="width:62%"></div></div><span class="val">390</span></div>
+  <div class="bar-row" style="margin-top:14px;"><span class="lbl">西鉄</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span class="val">600</span></div>
+  <div class="bar-row"><span class="lbl">南海</span><div class="bar-track"><div class="bar-fill" style="width:97%"></div></div><span class="val">610</span></div>
+  <div class="bar-row"><span class="lbl">名鉄</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">630</span></div>
+</div>
+
+<div class="insight">
+  30kmで <strong>阪神320円</strong> が首位。阪神は路線距離が短く、ほぼ全線がこのレンジ内に収まるため上限に近い運賃で安く設定されている。注目は <strong>東京メトロが330円</strong> で2位タイ。30kmで普通鉄道並みに頑張っている（大阪メトロは390円）。一方 <strong>名鉄630円</strong> は阪神の <strong>約2倍</strong>。
+</div>
+
+<!-- ============ CALLOUT ============ -->
+<div class="callout">
+  <p class="q">遠距離になればなるほど、<br><span class="hl">関西と中部・九州</span>の<br>差が開いていく</p>
+  <p class="meta">― FACT FROM DATA ―</p>
+</div>
+
+<!-- 60km -->
+<div class="barchart">
+  <div class="barchart-h">
+    <span>■ 60km 走れる長距離派比較</span>
+    <span>UNIT: ¥</span>
+  </div>
+  <div class="bar-row"><span class="lbl">阪急</span><div class="bar-track"><div class="bar-fill lo" style="width:48%"></div></div><span class="val">540</span></div>
+  <div class="bar-row"><span class="lbl">小田急</span><div class="bar-track"><div class="bar-fill mid" style="width:58%"></div></div><span class="val">650</span></div>
+  <div class="bar-row"><span class="lbl">西武</span><div class="bar-track"><div class="bar-fill mid" style="width:62%"></div></div><span class="val">690</span></div>
+  <div class="bar-row"><span class="lbl">京急</span><div class="bar-track"><div class="bar-fill mid" style="width:63%"></div></div><span class="val">710</span></div>
+  <div class="bar-row"><span class="lbl">東武</span><div class="bar-track"><div class="bar-fill mid" style="width:67%"></div></div><span class="val">750</span></div>
+  <div class="bar-row"><span class="lbl">京成</span><div class="bar-track"><div class="bar-fill mid" style="width:71%"></div></div><span class="val">790</span></div>
+  <div class="bar-row"><span class="lbl">南海</span><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div><span class="val">930</span></div>
+  <div class="bar-row"><span class="lbl">西鉄</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span class="val">990</span></div>
+  <div class="bar-row"><span class="lbl">近鉄</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div><span class="val">1070</span></div>
+  <div class="bar-row"><span class="lbl">名鉄</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">1120</span></div>
+</div>
+
+<div class="insight">
+  60km帯まで来ると、<strong>阪急の540円</strong> がもはや異次元。次点の小田急に110円もの差をつけている。阪急は遠距離逓減（距離が伸びるほど単価が下がる）が極端に効いた料金設計で、京阪神間の長距離通勤を強く意識した戦略。<br><br>逆に <strong>名鉄1120円</strong> は阪急の約 <strong>2.07倍</strong>。同じ「大手私鉄」というカテゴリでも、ここまで違う。
+</div>
+
+<!-- ============ SECTION 03: TOP3 OVERALL ============ -->
+<div class="section-h">
+  <span class="num">03</span>
+  <span class="ja">総合・割安TOP3</span>
+  <span class="en">CHEAPEST OVERALL</span>
+</div>
+
+<p style="font-size:13.5px;line-height:1.85;margin-bottom:14px;opacity:.85;">
+全距離帯（4 / 10 / 20 / 30 / 60km）の合計運賃で、もっとも割安な3社はこちら。
+</p>
+
+<div class="rank-grid">
+  <div class="rank-card gold">
+    <div class="rk">01<small>GOLD</small></div>
+    <div class="name">阪急電鉄<small>HANKYU ・ 関西</small></div>
+    <div class="price">1,570<small>円</small></div>
+  </div>
+  <div class="rank-card silver">
+    <div class="rk">02<small>SILVER</small></div>
+    <div class="name">小田急電鉄<small>ODAKYU ・ 関東</small></div>
+    <div class="price">1,740<small>円</small></div>
+  </div>
+  <div class="rank-card bronze">
+    <div class="rk">03<small>BRONZE</small></div>
+    <div class="name">京急電鉄<small>KEIKYU ・ 関東</small></div>
+    <div class="price">1,850<small>円</small></div>
+  </div>
+</div>
+<p class="notes" style="margin-top:0;">※ 4・10・20・30・60kmの運賃を単純合算した参考指標。60kmが「―」の社は集計対象外（東急・京王・京阪・東京メトロ・相鉄・阪神・大阪メトロ）。</p>
+
+<div class="divider">― ANALYSIS ―</div>
+
+<!-- ============ SECTION 04: KEY INSIGHTS ============ -->
+<div class="section-h">
+  <span class="num">04</span>
+  <span class="ja">読み取れること</span>
+  <span class="en">KEY INSIGHTS</span>
+</div>
+
+<div class="insight" style="margin-top:0;">
+  <strong>① 「初乗りが安い＝運賃が安い」ではない</strong><br>
+  京成・京王・小田急・東急の初乗り140円は最安水準だが、距離が伸びるとペースは各社まちまち。京成は20kmで330円、東急は20kmで290円。<strong>初乗りより「上昇カーブ」が運賃の安さを決める</strong>。
+</div>
+
+<div class="insight" style="margin-top:18px;">
+  <strong>② 関東は「短距離安い」、関西は「長距離安い」</strong><br>
+  関東私鉄は短距離区間でJR競合のため運賃を抑え、関西私鉄（特に阪急・京阪）は長距離逓減を強くかけて並行JRと戦う構造。京阪は2025年10月の値上げで中距離が一気に上がり、この傾向に変化が出始めている。
+</div>
+
+<div class="insight" style="margin-top:18px;">
+  <strong>③ 名鉄の高さは構造的</strong><br>
+  名鉄は閑散線区で擬制キロ（実距離×1.15〜1.25）を採用、さらに豊田線・空港線・知多新線・羽島線では加算運賃も設定。同距離で関西私鉄より <strong>200円以上高くなる</strong> 区間が普通にある。
+</div>
+
+<div class="insight" style="margin-top:18px;">
+  <strong>④ 地下鉄2社の比較</strong><br>
+  <strong>東京メトロ</strong>は初乗り180円・初乗り区間6kmと、初乗りが長めで遠距離逓減も強め（30kmで330円）。一方 <strong>大阪メトロ</strong> は初乗り190円で短距離は割高だが、30kmで390円と打ち止めに近い。両社とも、長く乗るほど私鉄より割安に見えてくる。
+</div>
+
+<!-- ============ FOOTER ============ -->
+<div class="footer">
+  <div class="stamp-mark">- 完 -</div>
+  <p class="src">
+    DATA SOURCE / 鉄道情報館「全国版 鉄道会社の運賃比較表」<br>
+    （2026年4月14日更新版）<br>
+    & 各社公式運賃表 / 東洋経済オンライン<br><br>
+    本データは2026年5月時点の大人普通運賃。<br>
+    特定区間・加算運賃・割引切符は含まない。
+  </p>
+</div>
+
+</div>
+</body>
+</html>
